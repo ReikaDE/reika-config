@@ -1,0 +1,31 @@
+[workspace]
+resolver = "3"
+members = ["."]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/ReikaDE/reika-config"
+
+[package]
+name = "reika-config"
+version = "0.1.0"
+description = "Layered TOML settings with change notification, shared by Reika DE components"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rustix = { version = "1.1", features = ["fs"] }
+serde = "1"
+toml = "0.9"
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+tempfile = "3"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
